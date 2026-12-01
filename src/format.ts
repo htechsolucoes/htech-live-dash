@@ -37,7 +37,11 @@ export function fmtAgo(iso: string | null, now: number): string {
   if (s == null) return '—'
   if (s < 60) return 'agora'
   if (s < 3600) return `há ${Math.floor(s / 60)} min`
-  return `há ${Math.floor(s / 3600)}h${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}`
+  const d = Math.floor(s / 86400)
+  const h = Math.floor((s % 86400) / 3600)
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0')
+  if (d) return `há ${d}d ${h}h${m}m` // 25h49 → "há 1d 1h49m"
+  return `há ${h}h${m}`
 }
 
 export function fmtTime(iso: string | null, tz: string): string {
