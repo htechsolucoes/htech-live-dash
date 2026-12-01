@@ -107,7 +107,7 @@ function ConvCard({ s, now }: { s: LiveSession; now: number }) {
           )}
         </strong>
         <span className={`truncate text-xs ${waitingReply ? 'font-medium text-primary' : 'text-gray'}`}>
-          {waitingReply ? `cliente aguardando resposta ${fmtAgo(s.lastMessageIn, now)}` : (s.department ?? s.channel ?? '')}
+          {waitingReply ? `aguardando ${fmtAgo(s.lastMessageIn, now)}` : (s.department ?? s.channel ?? '')}
         </span>
       </div>
       <span className="shrink-0 text-base font-bold text-primary-900 tabular-nums">{fmtClock(s.firstResponseAt ?? s.startAt, now)}</span>
